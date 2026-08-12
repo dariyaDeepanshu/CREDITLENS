@@ -137,7 +137,7 @@ reports/       generated figures/tables/models (gitignored, regenerate via
 tests/         leakage enforcement, train/serve skew proof
 ```
 
-## Stretch (not implemented — noted honestly, not silently skipped)
+## Stretch (not implemented yet)
 
 The original scope calls out reject inference (parcelling/augmentation for the
 observed-outcomes-only-on-approved-loans selection bias), survival analysis for

@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv pip install --system -e ".[dev]"
+
+      - name: Lint
+        run: ruff check src/ tests/ scripts/ feature_repo/
+
+      - name: Unit tests (leakage guards, metrics, cost-threshold monotonicity)
+        run: pytest -q
+        # Note: tests/test_train_serve_skew.py self-skips here -- it needs
+        # `python -m creditlens.features.feast_setup` run first, which
+        # materializes a full-size feature set and is deliberately not part
+        # of the fast CI path. Run it locally (or add a dedicated,
+        # longer-running CI job) before trusting a Feast-touching change.
+
+  pipeline-smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Set up Python
+        run: uv python install 3.12
+
+      - name: Install dependencies
+        run: uv pip install --system -e ".[dev]"
+
+      - name: End-to-end smoke test on a small synthetic dataset
+        run: |
+          python -c "
+          from creditlens.data.loaders import load_raw
+          from creditlens.features.build_features import build_features
+          from creditlens.eval.splits import temporal_split
+          tables = load_raw(n_train_pool=3000, n_prod=500, seed=1, force_regen=True)
+          features = build_features(tables)
+          splits = temporal_split(features)
+          assert splits['train'].height > 0 and splits['test'].height > 0
+          print('pipeline smoke test OK:', {k: v.height for k, v in splits.items()})
+          "
+        # Deliberately does NOT run the full Optuna-tuned champion training,
+        # Feast materialization, or monitoring simulation here -- those are
+        # minutes-scale even at this project's modest data size and belong
+        # in a scheduled/manual job, not on every push. See
+        # docs/MODEL_CARD.md "Reproduce" for the full command sequence.

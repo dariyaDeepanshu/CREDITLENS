@@ -1,0 +1,49 @@
+[project]
+name = "creditlens"
+version = "0.1.0"
+description = "Cost-sensitive credit-risk decisioning with fairness and drift monitoring"
+requires-python = ">=3.11"
+dependencies = [
+    "polars>=1.9",
+    "duckdb>=1.1",
+    "pyarrow>=17.0",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scikit-learn>=1.5",
+    "lightgbm>=4.5",
+    "catboost>=1.2",
+    "optuna>=3.6",
+    "mlflow>=2.16",
+    "shap>=0.46",
+    "fairlearn>=0.11",
+    "evidently>=0.4.33",
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.9",
+    "matplotlib>=3.9",
+    "feast>=0.40",
+    "dvc>=3.55",
+    "typer>=0.12",
+    "scipy>=1.13",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 115
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]  # long lines happen in generated-looking SQL/docstrings; not worth chasing

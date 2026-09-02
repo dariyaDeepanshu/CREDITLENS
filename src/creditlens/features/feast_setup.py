@@ -9,7 +9,9 @@ Run: python -m creditlens.features.feast_setup
 from __future__ import annotations
 
 import datetime as dt
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 import polars as pl
@@ -19,6 +21,20 @@ from creditlens.features.build_features import build_features
 
 REPO_DIR = Path("feature_repo")
 DATA_PATH = REPO_DIR / "data" / "features.parquet"
+
+
+def _feast_cmd() -> list[str]:
+    """Resolve the `feast` CLI without relying on it being on PATH -- when the
+    pipeline runner launches this via sys.executable the venv's Scripts/bin
+    dir is often not activated in the calling shell (Windows especially)."""
+    sibling = Path(sys.executable).with_name("feast.exe" if sys.platform == "win32" else "feast")
+    if sibling.exists():
+        return [str(sibling)]
+    found = shutil.which("feast")
+    if found:
+        return [found]
+    # last resort: drive the click entry point through the current interpreter
+    return [sys.executable, "-c", "from feast.cli.cli import cli; cli()"]
 
 
 def write_offline_source() -> pl.DataFrame:
@@ -34,7 +50,7 @@ def write_offline_source() -> pl.DataFrame:
 
 
 def apply_and_materialize(up_to: dt.datetime | None = None) -> None:
-    subprocess.run(["feast", "apply"], cwd=REPO_DIR, check=True)
+    subprocess.run([*_feast_cmd(), "apply"], cwd=REPO_DIR, check=True)
 
     # local import so `feast apply` (which imports definitions.py, itself
     # importing this module's siblings) doesn't hit a circular import

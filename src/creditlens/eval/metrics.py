@@ -52,6 +52,47 @@ def reliability_curve(y_true: np.ndarray, y_prob: np.ndarray, n_bins: int = 10):
     return np.array(mean_pred), np.array(mean_obs), np.array(counts)
 
 
+def concordance_index(
+    durations: np.ndarray,
+    events: np.ndarray,
+    risk_scores: np.ndarray,
+    max_pairs: int = 2_000_000,
+    seed: int = 42,
+) -> float:
+    """Harrell's C-index for right-censored survival data: the fraction of
+    comparable subject pairs the risk score orders correctly (higher risk ->
+    shorter survival). A pair (i, j) is comparable if the one with the shorter
+    observed time had an event. C = 0.5 is random, 1.0 is perfect.
+
+    Exact evaluation is O(n^2); for large n we uniformly subsample comparable
+    pairs (seeded) so this stays fast without materially moving the estimate.
+    """
+    durations = np.asarray(durations, dtype=float)
+    events = np.asarray(events).astype(bool)
+    risk_scores = np.asarray(risk_scores, dtype=float)
+    n = len(durations)
+
+    i_idx, j_idx = np.triu_indices(n, k=1)
+    # order each pair so i is the earlier observed time
+    swap = durations[i_idx] > durations[j_idx]
+    earlier = np.where(swap, j_idx, i_idx)
+    later = np.where(swap, i_idx, j_idx)
+    # comparable iff the earlier time is a genuine event and times differ
+    comparable = events[earlier] & (durations[earlier] < durations[later])
+    earlier, later = earlier[comparable], later[comparable]
+    if len(earlier) == 0:
+        return float("nan")
+
+    if len(earlier) > max_pairs:
+        rng = np.random.default_rng(seed)
+        pick = rng.choice(len(earlier), size=max_pairs, replace=False)
+        earlier, later = earlier[pick], later[pick]
+
+    higher = risk_scores[earlier] > risk_scores[later]
+    tied = risk_scores[earlier] == risk_scores[later]
+    return float((higher.sum() + 0.5 * tied.sum()) / len(earlier))
+
+
 def compute_metrics(y_true, y_prob) -> dict[str, float]:
     y_true = np.asarray(y_true)
     y_prob = np.asarray(y_prob)

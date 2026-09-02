@@ -33,7 +33,12 @@ _POLARS_TO_FEAST = {
     pl.Date: String,  # dates stored as ISO strings among the features (not APPLICATION_DATE itself)
 }
 
-_EXCLUDE = {"SK_ID_CURR", "APPLICATION_DATE", "event_timestamp", "created_timestamp"}
+_EXCLUDE = {
+    "SK_ID_CURR", "APPLICATION_DATE", "event_timestamp", "created_timestamp",
+    # operational / post-hoc columns (see creditlens.data.schema
+    # DISALLOWED_MODEL_FEATURES) -- never served as decision-time features
+    "HIST_APPROVED", "MONTHS_ON_BOOK", "DEFAULT_EVENT",
+}
 
 
 def _feature_schema() -> list[Field]:

@@ -51,14 +51,37 @@ jobs:
           from creditlens.data.loaders import load_raw
           from creditlens.features.build_features import build_features
           from creditlens.eval.splits import temporal_split
+          from creditlens.models.feature_list import get_model_feature_columns
           tables = load_raw(n_train_pool=3000, n_prod=500, seed=1, force_regen=True)
           features = build_features(tables)
           splits = temporal_split(features)
           assert splits['train'].height > 0 and splits['test'].height > 0
+          # stretch: the operational columns exist and stay out of the model
+          mfc = get_model_feature_columns(features)
+          for c in ('HIST_APPROVED', 'MONTHS_ON_BOOK', 'DEFAULT_EVENT'):
+              assert c in features.columns and c not in mfc, c
           print('pipeline smoke test OK:', {k: v.height for k, v in splits.items()})
           "
+      - name: Uplift smoke test (randomised portfolio + one meta-learner)
+        run: |
+          python -c "
+          from sklearn.model_selection import train_test_split
+          from creditlens.data.synth_uplift import (load_uplift, UPLIFT_COVARIATES,
+              TREATMENT_COL, OUTCOME_COL, TRUE_CATE_COL)
+          from creditlens.eval.uplift_metrics import qini_coefficient
+          from creditlens.models.uplift import t_learner
+          df = load_uplift(n=6000, seed=3).to_pandas()
+          tr, te = train_test_split(df, test_size=0.3, random_state=0)
+          cate, _, _ = t_learner(tr[UPLIFT_COVARIATES].reset_index(drop=True),
+              tr[TREATMENT_COL].reset_index(drop=True), tr[OUTCOME_COL].reset_index(drop=True),
+              te[UPLIFT_COVARIATES].reset_index(drop=True))
+          q = qini_coefficient(te[OUTCOME_COL].to_numpy(), te[TREATMENT_COL].to_numpy(),
+              cate, true_effect=te[TRUE_CATE_COL].to_numpy())
+          assert q > 0.1, q
+          print('uplift smoke test OK: Qini =', round(q, 3))
+          "
         # Deliberately does NOT run the full Optuna-tuned champion training,
-        # Feast materialization, or monitoring simulation here -- those are
-        # minutes-scale even at this project's modest data size and belong
-        # in a scheduled/manual job, not on every push. See
-        # docs/MODEL_CARD.md "Reproduce" for the full command sequence.
+        # Feast materialization, the monitoring simulation, or the survival
+        # Cox fit here -- those are minutes-scale (or, for Cox, unstable on a
+        # tiny sample) and belong in a scheduled/manual job, not on every
+        # push. See docs/MODEL_CARD.md "Reproduce" for the full sequence.

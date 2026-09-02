@@ -94,6 +94,15 @@ def _load_kaggle() -> dict[str, pl.DataFrame]:
         pl.lit(None, dtype=pl.Float64).alias("LEAKY_TOTAL_PAID_AFTER_DECISION"),
         pl.lit(None, dtype=pl.Utf8).alias("LEAKY_FINAL_LOAN_STATUS"),
     ])
+    # the real competition has no historical accept/reject flag and no
+    # loan-level follow-up/timing fields; add null placeholders so the schema
+    # matches the synthetic path. The stretch analyses that need these
+    # (reject inference, survival) detect the all-null case and no-op.
+    app = app.with_columns([
+        pl.lit(None, dtype=pl.Boolean).alias("HIST_APPROVED"),
+        pl.lit(None, dtype=pl.Int64).alias("MONTHS_ON_BOOK"),
+        pl.lit(None, dtype=pl.Int8).alias("DEFAULT_EVENT"),
+    ])
     tables["application"] = app
     return tables
 

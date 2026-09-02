@@ -122,14 +122,17 @@ python scripts/benchmark_latency.py              # p95 latency (needs the API ru
 
 ```
 src/creditlens/
-  data/        synthetic generator, Kaggle adapter, raw-table loader
+  data/        synthetic generator, Kaggle adapter, raw-table loader,
+               separate randomised portfolio for the uplift analysis
   features/    DuckDB point-in-time feature pipeline, Feast repo setup
   models/      baselines, WoE scorecard, LightGBM/CatBoost champion,
-               calibration, cost-sensitive threshold
+               calibration, cost-sensitive threshold, survival (Cox/KM),
+               uplift meta-learners
   fairness/    Fairlearn audit + mitigation
   monitoring/  PSI/KS drift, 12-month production simulation, retrain trigger
   api/         FastAPI decision service + SHAP reason codes
-  eval/        shared metrics, temporal split, leakage-evidence experiment
+  eval/        shared metrics, temporal split, leakage-evidence experiment,
+               reject inference, Qini/uplift metrics
 feature_repo/  Feast feature repo (entities, feature views, online store)
 docs/          LEAKAGE.md, MODEL_CARD.md
 reports/       generated figures/tables/models (gitignored, regenerate via
@@ -137,15 +140,35 @@ reports/       generated figures/tables/models (gitignored, regenerate via
 tests/         leakage enforcement, train/serve skew proof
 ```
 
-## Stretch (not implemented yet)
+## Stretch analyses
 
-The original scope calls out reject inference (parcelling/augmentation for the
-observed-outcomes-only-on-approved-loans selection bias), survival analysis for
-time-to-default, and uplift modelling for credit-limit increases as stretch goals
-beyond the core decisioning pipeline above. None are implemented here — the core
-pipeline (leakage → features → models → calibration → cost threshold → fairness →
-monitoring → serving) was the priority, and each stretch item is a substantial
-project in its own right rather than an afternoon add-on.
+Three analyses beyond the core approve/reject pipeline, each a runnable stage
+(`python scripts/run_pipeline.py` runs them last) with its own doc and generated
+figures. All are **demonstrations on synthetic data** — the synthetic generator
+knows the counterfactuals a real lender never sees, which is what makes them
+scorable. The reusable content is the method and the honest read of what it does
+and doesn't buy you, not the absolute numbers.
+
+- **Reject inference** — [`docs/REJECT_INFERENCE.md`](docs/REJECT_INFERENCE.md).
+  An incumbent scorecard approves ~70% of applicants; a model fit only on those
+  accepts loses discrimination in the reject region (test AUC there 0.696 vs an
+  all-labels oracle's 0.709). **Parcelling (fuzzy augmentation) recovers ~96% of
+  that gap** without hurting overall AUC; a hard-cutoff label costs overall AUC;
+  inverse-propensity reweighting doesn't help — an honest negative result about
+  when the covariate-shift framing is the wrong tool.
+- **Survival analysis** — [`docs/SURVIVAL.md`](docs/SURVIVAL.md). Time-to-default
+  with right-censoring (91% of the test book is censored). Kaplan–Meier by PD
+  decile plus a log-rank test (χ² ≈ 769, p ≈ 0) show the score stratifies
+  *timing*, not just lifetime odds — the top decile is 24% defaulted by month 6.
+  A Cox PH model lands at C-index 0.742 (≈ the champion's 0.749 AUC) but adds the
+  per-applicant term structure a binary PD structurally can't produce, which is
+  what an IFRS 9 / CECL staged-ECL calculation needs.
+- **Uplift modelling** — [`docs/UPLIFT.md`](docs/UPLIFT.md). Credit-limit-increase
+  targeting on a randomised portfolio. Blanket treatment barely breaks even (ATE
+  +1.7/customer); S/T/X-learners reach Qini ≈ 0.43–0.48 vs a response model's
+  0.25. Targeting predicted-positive uplift earns **+16,300 per 1,000 customers
+  vs +1,750 for treat-all and +8,200 for a response model** — the response model
+  keeps promoting customers who'd have been fine anyway.
 
 ## License
 

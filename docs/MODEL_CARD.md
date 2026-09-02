@@ -12,9 +12,9 @@ Approve/reject decisioning (and adverse-action reason generation) for unsecured
 consumer credit applications, at the operating point chosen by
 `creditlens.models.cost_threshold`, not at a generic 0.5 cutoff. Not intended for:
 mortgage or secured lending (different LGD/exposure dynamics), limit-increase or
-pricing decisions (different objective — see Stretch, in README), or any use that
-feeds the protected-attribute lookups in `creditlens.fairness.audit` back into the
-model itself.
+pricing decisions (different objective — see [`docs/UPLIFT.md`](UPLIFT.md)), or any
+use that feeds the protected-attribute lookups in `creditlens.fairness.audit` back
+into the model itself.
 
 ## Training data
 
@@ -41,7 +41,7 @@ used only for the monitoring simulation.
 
 See [`docs/LEAKAGE.md`](LEAKAGE.md) — mechanically enforced by
 `tests/test_leakage.py`, not just documented. Two real findings: a point-in-time
-bug in instalment aggregation (found, fixed, AUC impact was only +0.0003 — the
+bug in instalment aggregation (found, fixed, AUC impact was only +0.0021 — the
 lesson is that dangerous leaks are often metric-invisible) and two deliberately
 planted target-leak columns used to prove the audit process actually catches
 things (AUC 1.0000 when included).
@@ -207,6 +207,21 @@ contribution to the calibrated model's risk score) as plain-English reason codes
 reasons for adverse credit decisions; a model that outputs only a score is not
 compliant on its own.
 
+## Stretch analyses
+
+Three analyses beyond the approve/reject decision, run as the last three
+pipeline stages. Each is a **synthetic-data demonstration** — the generator
+knows the counterfactual outcomes a real lender never observes, which is what
+makes the methods scorable — so quote the *relative* findings, not the absolute
+numbers. Full write-ups: [`docs/REJECT_INFERENCE.md`](REJECT_INFERENCE.md),
+[`docs/SURVIVAL.md`](SURVIVAL.md), [`docs/UPLIFT.md`](UPLIFT.md).
+
+| Analysis | Headline finding |
+|---|---|
+| **Reject inference** | An accept-only model loses reject-region discrimination (test AUC 0.696 vs an all-labels oracle's 0.709). Parcelling (fuzzy augmentation) closes ~96% of that gap with no overall-AUC cost; a hard inferred label closes ~69% but costs overall AUC; inverse-propensity reweighting doesn't help. |
+| **Survival (time-to-default)** | KM by PD decile + log-rank (χ² ≈ 769, p ≈ 0): the score stratifies *timing*, not just lifetime odds (top decile 24% defaulted by month 6, bottom decile 2%). Cox PH C-index 0.742 ≈ champion AUC 0.749, but adds the per-applicant default term structure a binary PD can't produce (the input to a staged IFRS 9 / CECL ECL). |
+| **Uplift (limit increases)** | Blanket treatment barely breaks even (ATE +1.7/customer). S/T/X-learners reach Qini 0.43–0.48 vs a response model's 0.25. Targeting predicted-positive uplift earns +16,300 per 1,000 customers vs +1,750 (treat-all) and +8,200 (response model). |
+
 ## Limitations
 
 - **Synthetic data.** All numbers above are from the default synthetic dataset
@@ -243,6 +258,9 @@ python -m creditlens.models.cost_threshold            # profit curve + optimal t
 python -m creditlens.fairness.audit                   # Fairlearn audit + mitigation
 python -m creditlens.monitoring.simulate              # drift simulation + retrain trigger
 python -m creditlens.features.feast_setup             # materialize the feature store
+python -m creditlens.eval.reject_inference            # stretch: reject inference
+python -m creditlens.models.survival                  # stretch: time-to-default (Cox/KM)
+python -m creditlens.models.uplift                    # stretch: limit-increase uplift
 uvicorn creditlens.api.main:app --reload               # decision API
 python scripts/benchmark_latency.py                    # p95 latency (needs the API running)
 ```

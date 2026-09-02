@@ -17,6 +17,7 @@ dependencies = [
     "shap>=0.46",
     "fairlearn>=0.11",
     "evidently>=0.4.33",
+    "statsmodels>=0.14",
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
     "pydantic>=2.9",

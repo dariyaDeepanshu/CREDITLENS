@@ -47,4 +47,11 @@ DISALLOWED_MODEL_FEATURES = [
     # the production feature set.
     "LEAKY_TOTAL_PAID_AFTER_DECISION",
     "LEAKY_FINAL_LOAN_STATUS",
+    # operational / post-hoc columns used only by the stretch analyses
+    # (docs/REJECT_INFERENCE.md, docs/SURVIVAL.md): a historical accept/reject
+    # flag and a (follow-up length, default-within-window) survival pair. Not
+    # decision-time inputs — see creditlens.data.synth._gen_portfolio_dynamics.
+    "HIST_APPROVED",
+    "MONTHS_ON_BOOK",
+    "DEFAULT_EVENT",
 ]

@@ -420,6 +420,67 @@ def _gen_previous(applicants: pl.DataFrame, R: np.ndarray, rng: np.random.Genera
     return previous_application, installments_payments, pos_cash_balance, credit_card_balance
 
 
+def _gen_portfolio_dynamics(applicants: pl.DataFrame, R: np.ndarray, rng: np.random.Generator) -> pl.DataFrame:
+    """Adds three operational / post-hoc columns consumed only by the stretch
+    analyses (docs/REJECT_INFERENCE.md, docs/SURVIVAL.md). None are model
+    features -- all three are listed in schema.DISALLOWED_MODEL_FEATURES and
+    excluded from the Feast serving schema.
+
+    Called last in generate_dataset (after every other rng draw) so it cannot
+    perturb any existing table -- the champion / calibration / fairness /
+    monitoring numbers in docs/MODEL_CARD.md are unchanged by it.
+
+      HIST_APPROVED   bool  -- did the incumbent legacy scorecard approve this
+                               applicant. The incumbent keys on *observed*
+                               fields only (EXT_SOURCE_2, credit/income,
+                               income) plus independent noise and accepts the
+                               top ~70%. Because those fields correlate with
+                               the hidden risk factor R, the rejected slice is
+                               enriched for true risk and under-covers part of
+                               feature space -- the selection bias that reject
+                               inference exists to correct.
+      MONTHS_ON_BOOK  int   -- observed follow-up length in months (loan age
+                               at the data cut), 1..24, independent of risk.
+      DEFAULT_EVENT   int8  -- 1 iff this applicant's default (only possible
+                               when TARGET == 1) fell within MONTHS_ON_BOOK,
+                               else 0 (right-censored). TARGET keeps its
+                               "defaults eventually" meaning; survival analysis
+                               uses the (MONTHS_ON_BOOK, DEFAULT_EVENT) pair,
+                               so some TARGET == 1 rows are censored non-events.
+    """
+    n = applicants.height
+    ext2 = applicants["EXT_SOURCE_2"].fill_null(0.5).to_numpy()
+    income = np.maximum(applicants["AMT_INCOME_TOTAL"].to_numpy(), 1.0)
+    credit = applicants["AMT_CREDIT"].to_numpy()
+    target = applicants["TARGET"].to_numpy()
+
+    # --- incumbent legacy scorecard: observed fields only, no access to R ---
+    credit_income = credit / income
+    incumbent_score = (
+        1.6 * (ext2 - 0.5)
+        - 0.35 * (np.log(credit_income) - np.log(np.median(credit_income)))
+        + 0.25 * (np.log(income) - np.log(np.median(income)))
+        + rng.normal(0, 0.6, size=n)
+    )
+    hist_approved = incumbent_score >= np.quantile(incumbent_score, 0.30)
+
+    # --- follow-up length: loan age at the data cut, risk-independent ---
+    months_on_book = rng.integers(1, 25, size=n).astype(np.int64)
+
+    # --- time to default for eventual defaulters: exponential hazard whose
+    # mean shrinks with R, so riskier applicants default sooner ---
+    scale = np.clip(11.0 - 2.2 * R, 2.0, 24.0)
+    latent_default_month = np.clip(np.ceil(rng.exponential(scale)), 1, 120).astype(np.int64)
+    default_event = ((target == 1) & (latent_default_month <= months_on_book)).astype(np.int8)
+    months_on_book = np.where(default_event == 1, latent_default_month, months_on_book).astype(np.int64)
+
+    return applicants.with_columns([
+        pl.Series("HIST_APPROVED", hist_approved),
+        pl.Series("MONTHS_ON_BOOK", months_on_book),
+        pl.Series("DEFAULT_EVENT", default_event),
+    ])
+
+
 def _finalize_target(applicants: pl.DataFrame, R: np.ndarray, rng: np.random.Generator) -> pl.DataFrame:
     region = applicants["REGION_GROUP"].to_numpy()
     region_effect = np.array([REGION_TARGET_EFFECT.get(r, 0.0) for r in region])
@@ -477,6 +538,9 @@ def generate_dataset(
     previous_application, installments_payments, pos_cash_balance, credit_card_balance = _gen_previous(
         applicants, R, rng, id_start=900_000,
     )
+
+    # last, so it perturbs no other table (see _gen_portfolio_dynamics docstring)
+    applicants = _gen_portfolio_dynamics(applicants, R, rng)
 
     is_prod = applicants["SK_ID_CURR"] >= (100_000 + n_train_pool)
 

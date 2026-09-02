@@ -1,0 +1,130 @@
+{
+  "feature_cols": [
+    "DAYS_BIRTH",
+    "CNT_CHILDREN",
+    "NAME_FAMILY_STATUS",
+    "NAME_EDUCATION_TYPE",
+    "NAME_HOUSING_TYPE",
+    "OCCUPATION_TYPE",
+    "DAYS_EMPLOYED",
+    "DAYS_REGISTRATION",
+    "DAYS_ID_PUBLISH",
+    "AMT_INCOME_TOTAL",
+    "AMT_CREDIT",
+    "AMT_ANNUITY",
+    "AMT_GOODS_PRICE",
+    "EXT_SOURCE_1",
+    "EXT_SOURCE_2",
+    "EXT_SOURCE_3",
+    "FLAG_OWN_CAR",
+    "FLAG_OWN_REALTY",
+    "NAME_CONTRACT_TYPE",
+    "dti_ratio",
+    "credit_income_ratio",
+    "annuity_credit_ratio",
+    "goods_price_credit_ratio",
+    "ext_source_mean",
+    "ext_source_min",
+    "ext_source_max",
+    "is_unemployed_or_pensioner",
+    "years_employed",
+    "age_years",
+    "bureau_n_credits_total",
+    "bureau_n_active",
+    "bureau_n_credits_12m",
+    "bureau_n_credits_6m",
+    "bureau_credit_sum_total",
+    "bureau_debt_sum_total",
+    "bureau_utilization",
+    "bureau_max_days_overdue",
+    "bureau_n_ever_overdue",
+    "bureau_n_prolongations",
+    "bureau_avg_annuity",
+    "bureau_dpd_rate_3m",
+    "bureau_dpd_rate_6m",
+    "bureau_dpd_rate_12m",
+    "bureau_worst_dpd_bucket_ever",
+    "prev_n_applications",
+    "prev_n_approved",
+    "prev_n_refused",
+    "prev_approval_rate",
+    "prev_avg_amt_application",
+    "prev_n_applications_12m",
+    "inst_late_rate_3m",
+    "inst_late_rate_6m",
+    "inst_late_rate_12m",
+    "inst_avg_days_late",
+    "inst_underpay_rate",
+    "inst_avg_payment_ratio",
+    "pos_dpd_rate_6m",
+    "pos_max_dpd_ever",
+    "cc_avg_utilization",
+    "cc_max_utilization",
+    "cc_utilization_delta_6m",
+    "cc_dpd_rate"
+  ],
+  "categorical_cols": [
+    "NAME_CONTRACT_TYPE",
+    "NAME_FAMILY_STATUS",
+    "NAME_EDUCATION_TYPE",
+    "NAME_HOUSING_TYPE",
+    "OCCUPATION_TYPE",
+    "FLAG_OWN_CAR",
+    "FLAG_OWN_REALTY"
+  ],
+  "cat_order": {
+    "NAME_CONTRACT_TYPE": [
+      "Cash loans",
+      "Revolving loans"
+    ],
+    "NAME_FAMILY_STATUS": [
+      "Civil marriage",
+      "Married",
+      "Separated",
+      "Single / not married",
+      "Widow"
+    ],
+    "NAME_EDUCATION_TYPE": [
+      "Academic degree",
+      "Higher education",
+      "Incomplete higher",
+      "Lower secondary",
+      "Secondary / secondary special"
+    ],
+    "NAME_HOUSING_TYPE": [
+      "House / apartment",
+      "Municipal apartment",
+      "Office apartment",
+      "Rented apartment",
+      "With parents"
+    ],
+    "OCCUPATION_TYPE": [
+      "Accountants",
+      "Core staff",
+      "Drivers",
+      "High skill tech staff",
+      "Laborers",
+      "Managers",
+      "Medicine staff",
+      "Other",
+      "Sales staff"
+    ],
+    "FLAG_OWN_CAR": [
+      "N",
+      "Y"
+    ],
+    "FLAG_OWN_REALTY": [
+      "N",
+      "Y"
+    ]
+  },
+  "platt": {
+    "a": 4.688216828197453,
+    "c": -3.9500766053022867
+  },
+  "threshold": 0.115,
+  "analytic_threshold": 0.11764705882352941,
+  "net_margin_rate": 0.06,
+  "lgd_rate": 0.45,
+  "champion": "lightgbm"
+}

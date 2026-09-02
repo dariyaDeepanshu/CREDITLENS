@@ -1,0 +1,12 @@
+{
+  "net_margin_rate": 0.06,
+  "lgd_rate": 0.45,
+  "analytic_optimal_threshold": 0.11764705882352941,
+  "empirical_optimal_threshold": 0.115,
+  "empirical_optimal_expected_profit_per_applicant": 10017.51507113576,
+  "empirical_optimal_approval_rate": 0.583916083916084,
+  "naive_0.5_threshold_expected_profit_per_applicant": -4793.599228357849,
+  "naive_0.5_threshold_approval_rate": 1.0,
+  "base_rate_threshold_expected_profit_per_applicant": 9768.851458885942,
+  "uplift_vs_naive_0.5_per_applicant": 14811.114299493609
+}

@@ -13,6 +13,11 @@ turns the decision policy from **losing** money on net to earning **cu 10,018** 
 applicant in expected margin. The modelling wasn't the lever; the decision layer
 was. Full numbers and derivation: [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
 
+**Web showcase** ([`web/`](web/)): a Next.js walkthrough of the whole pipeline with
+the generated numbers and interactive charts, plus a Vercel Python serverless
+function that reproduces the decision API (`numpy` + `lightgbm` only). See
+[`web/README.md`](web/README.md) to deploy.
+
 ## Why this project is shaped the way it is
 
 Tabular data, imbalanced classes, a business decision at the end, and regulators
@@ -134,7 +139,9 @@ src/creditlens/
   eval/        shared metrics, temporal split, leakage-evidence experiment,
                reject inference, Qini/uplift metrics
 feature_repo/  Feast feature repo (entities, feature views, online store)
-docs/          LEAKAGE.md, MODEL_CARD.md
+web/           Next.js showcase site + Vercel Python decision function
+scripts/       run_pipeline.py, benchmark_latency.py, export_web_bundle.py
+docs/          LEAKAGE.md, MODEL_CARD.md, REJECT_INFERENCE.md, SURVIVAL.md, UPLIFT.md
 reports/       generated figures/tables/models (gitignored, regenerate via
                scripts/run_pipeline.py)
 tests/         leakage enforcement, train/serve skew proof

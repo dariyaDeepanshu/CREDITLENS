@@ -1,0 +1,1682 @@
+[
+ {
+  "sk_id_curr": 126293,
+  "calibrated_pd": 0.0228,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "DAYS_BIRTH",
+    "shap_contribution": 0.0099,
+    "reason": "Applicant age outside the typical low-risk range"
+   },
+   {
+    "feature": "OCCUPATION_TYPE",
+    "shap_contribution": 0.0081,
+    "reason": "Model factor: Occupation type"
+   },
+   {
+    "feature": "cc_max_utilization",
+    "shap_contribution": 0.0077,
+    "reason": "High peak credit card utilisation"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 115578,
+  "calibrated_pd": 0.025,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "goods_price_credit_ratio",
+    "shap_contribution": 0.122,
+    "reason": "Loan amount requested exceeds typical goods financing ratio"
+   },
+   {
+    "feature": "cc_utilization_delta_6m",
+    "shap_contribution": 0.0509,
+    "reason": "Rising credit card utilisation over the last 6 months"
+   },
+   {
+    "feature": "annuity_credit_ratio",
+    "shap_contribution": 0.0367,
+    "reason": "Short implied repayment term relative to credit amount"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 136289,
+  "calibrated_pd": 0.0266,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.0819,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "bureau_utilization",
+    "shap_contribution": 0.0396,
+    "reason": "High utilisation of existing credit lines"
+   },
+   {
+    "feature": "bureau_credit_sum_total",
+    "shap_contribution": 0.0278,
+    "reason": "High total existing credit exposure"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 113677,
+  "calibrated_pd": 0.0286,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "25-34",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "annuity_credit_ratio",
+    "shap_contribution": 0.0528,
+    "reason": "Short implied repayment term relative to credit amount"
+   },
+   {
+    "feature": "goods_price_credit_ratio",
+    "shap_contribution": 0.0463,
+    "reason": "Loan amount requested exceeds typical goods financing ratio"
+   },
+   {
+    "feature": "credit_income_ratio",
+    "shap_contribution": 0.0334,
+    "reason": "High requested credit amount relative to income"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 124560,
+  "calibrated_pd": 0.0302,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "OCCUPATION_TYPE",
+    "shap_contribution": 0.0229,
+    "reason": "Model factor: Occupation type"
+   },
+   {
+    "feature": "inst_avg_days_late",
+    "shap_contribution": 0.021,
+    "reason": "History of paying instalments after the due date"
+   },
+   {
+    "feature": "cc_max_utilization",
+    "shap_contribution": 0.0176,
+    "reason": "High peak credit card utilisation"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 115814,
+  "calibrated_pd": 0.0314,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "bureau_credit_sum_total",
+    "shap_contribution": 0.0491,
+    "reason": "High total existing credit exposure"
+   },
+   {
+    "feature": "DAYS_EMPLOYED",
+    "shap_contribution": 0.0402,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "cc_max_utilization",
+    "shap_contribution": 0.0212,
+    "reason": "High peak credit card utilisation"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 127635,
+  "calibrated_pd": 0.0328,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "annuity_credit_ratio",
+    "shap_contribution": 0.0363,
+    "reason": "Short implied repayment term relative to credit amount"
+   },
+   {
+    "feature": "inst_avg_payment_ratio",
+    "shap_contribution": 0.0303,
+    "reason": "Instalment payments below the scheduled amount"
+   },
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.0172,
+    "reason": "External credit reference score 1 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 102288,
+  "calibrated_pd": 0.0348,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "bureau_credit_sum_total",
+    "shap_contribution": 0.0391,
+    "reason": "High total existing credit exposure"
+   },
+   {
+    "feature": "OCCUPATION_TYPE",
+    "shap_contribution": 0.0244,
+    "reason": "Model factor: Occupation type"
+   },
+   {
+    "feature": "cc_max_utilization",
+    "shap_contribution": 0.0178,
+    "reason": "High peak credit card utilisation"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 115955,
+  "calibrated_pd": 0.0365,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.2506,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "EXT_SOURCE_3",
+    "shap_contribution": 0.1155,
+    "reason": "External credit reference score 3 is low"
+   },
+   {
+    "feature": "DAYS_EMPLOYED",
+    "shap_contribution": 0.0603,
+    "reason": "Short length of time in current employment"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 112885,
+  "calibrated_pd": 0.0388,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "25-34",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.1977,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.1135,
+    "reason": "External credit reference score 1 is low"
+   },
+   {
+    "feature": "DAYS_EMPLOYED",
+    "shap_contribution": 0.0701,
+    "reason": "Short length of time in current employment"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 104131,
+  "calibrated_pd": 0.0404,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.0717,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   },
+   {
+    "feature": "DAYS_REGISTRATION",
+    "shap_contribution": 0.056,
+    "reason": "Recent change of registered address"
+   },
+   {
+    "feature": "NAME_HOUSING_TYPE",
+    "shap_contribution": 0.0362,
+    "reason": "Model factor: Name housing type"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 127897,
+  "calibrated_pd": 0.0427,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.0829,
+    "reason": "External credit reference score 1 is low"
+   },
+   {
+    "feature": "annuity_credit_ratio",
+    "shap_contribution": 0.0454,
+    "reason": "Short implied repayment term relative to credit amount"
+   },
+   {
+    "feature": "OCCUPATION_TYPE",
+    "shap_contribution": 0.0308,
+    "reason": "Model factor: Occupation type"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 109138,
+  "calibrated_pd": 0.0449,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "bureau_credit_sum_total",
+    "shap_contribution": 0.0843,
+    "reason": "High total existing credit exposure"
+   },
+   {
+    "feature": "annuity_credit_ratio",
+    "shap_contribution": 0.0389,
+    "reason": "Short implied repayment term relative to credit amount"
+   },
+   {
+    "feature": "OCCUPATION_TYPE",
+    "shap_contribution": 0.03,
+    "reason": "Model factor: Occupation type"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 128938,
+  "calibrated_pd": 0.0473,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0781,
+    "reason": "External credit reference scores are consistently low"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.0529,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "OCCUPATION_TYPE",
+    "shap_contribution": 0.0432,
+    "reason": "Model factor: Occupation type"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 130083,
+  "calibrated_pd": 0.0494,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.303,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "DAYS_EMPLOYED",
+    "shap_contribution": 0.1058,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "goods_price_credit_ratio",
+    "shap_contribution": 0.0957,
+    "reason": "Loan amount requested exceeds typical goods financing ratio"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 114023,
+  "calibrated_pd": 0.0519,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "65+",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.2634,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "DAYS_BIRTH",
+    "shap_contribution": 0.0592,
+    "reason": "Applicant age outside the typical low-risk range"
+   },
+   {
+    "feature": "OCCUPATION_TYPE",
+    "shap_contribution": 0.0372,
+    "reason": "Model factor: Occupation type"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 115710,
+  "calibrated_pd": 0.054,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_min",
+    "shap_contribution": 0.0518,
+    "reason": "At least one external credit reference score is low"
+   },
+   {
+    "feature": "goods_price_credit_ratio",
+    "shap_contribution": 0.0317,
+    "reason": "Loan amount requested exceeds typical goods financing ratio"
+   },
+   {
+    "feature": "EXT_SOURCE_3",
+    "shap_contribution": 0.0304,
+    "reason": "External credit reference score 3 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 133648,
+  "calibrated_pd": 0.0561,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "25-34",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.0632,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0533,
+    "reason": "External credit reference scores are consistently low"
+   },
+   {
+    "feature": "cc_max_utilization",
+    "shap_contribution": 0.0192,
+    "reason": "High peak credit card utilisation"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 115075,
+  "calibrated_pd": 0.0586,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.3487,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "DAYS_EMPLOYED",
+    "shap_contribution": 0.0697,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "DAYS_BIRTH",
+    "shap_contribution": 0.0546,
+    "reason": "Applicant age outside the typical low-risk range"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 111787,
+  "calibrated_pd": 0.0613,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_3",
+    "shap_contribution": 0.1199,
+    "reason": "External credit reference score 3 is low"
+   },
+   {
+    "feature": "OCCUPATION_TYPE",
+    "shap_contribution": 0.0361,
+    "reason": "Model factor: Occupation type"
+   },
+   {
+    "feature": "cc_max_utilization",
+    "shap_contribution": 0.0233,
+    "reason": "High peak credit card utilisation"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 108541,
+  "calibrated_pd": 0.0626,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0532,
+    "reason": "External credit reference scores are consistently low"
+   },
+   {
+    "feature": "bureau_dpd_rate_6m",
+    "shap_contribution": 0.028,
+    "reason": "Recent (6-month) delinquency on existing credit accounts"
+   },
+   {
+    "feature": "bureau_credit_sum_total",
+    "shap_contribution": 0.0263,
+    "reason": "High total existing credit exposure"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 113034,
+  "calibrated_pd": 0.0641,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.2561,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "DAYS_EMPLOYED",
+    "shap_contribution": 0.0658,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "DAYS_BIRTH",
+    "shap_contribution": 0.0513,
+    "reason": "Applicant age outside the typical low-risk range"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 116810,
+  "calibrated_pd": 0.067,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "prev_approval_rate",
+    "shap_contribution": 0.0674,
+    "reason": "Low approval rate on previous credit applications"
+   },
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0614,
+    "reason": "External credit reference scores are consistently low"
+   },
+   {
+    "feature": "bureau_max_days_overdue",
+    "shap_contribution": 0.0481,
+    "reason": "History of overdue payments on existing credit accounts"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 120558,
+  "calibrated_pd": 0.0698,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.2239,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "bureau_credit_sum_total",
+    "shap_contribution": 0.056,
+    "reason": "High total existing credit exposure"
+   },
+   {
+    "feature": "DAYS_EMPLOYED",
+    "shap_contribution": 0.0406,
+    "reason": "Short length of time in current employment"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 137364,
+  "calibrated_pd": 0.0729,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0558,
+    "reason": "External credit reference scores are consistently low"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.0543,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "NAME_HOUSING_TYPE",
+    "shap_contribution": 0.0427,
+    "reason": "Model factor: Name housing type"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 110486,
+  "calibrated_pd": 0.0751,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "25-34",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.068,
+    "reason": "External credit reference scores are consistently low"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.0608,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_credit_sum_total",
+    "shap_contribution": 0.056,
+    "reason": "High total existing credit exposure"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 123166,
+  "calibrated_pd": 0.0779,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1482,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0788,
+    "reason": "External credit reference scores are consistently low"
+   },
+   {
+    "feature": "OCCUPATION_TYPE",
+    "shap_contribution": 0.0298,
+    "reason": "Model factor: Occupation type"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 103427,
+  "calibrated_pd": 0.0813,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1481,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.0641,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   },
+   {
+    "feature": "bureau_dpd_rate_6m",
+    "shap_contribution": 0.0542,
+    "reason": "Recent (6-month) delinquency on existing credit accounts"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 107253,
+  "calibrated_pd": 0.0857,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "65+",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "prev_approval_rate",
+    "shap_contribution": 0.0607,
+    "reason": "Low approval rate on previous credit applications"
+   },
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0482,
+    "reason": "External credit reference scores are consistently low"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.0433,
+    "reason": "External credit reference score 2 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 125467,
+  "calibrated_pd": 0.0903,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "25-34",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1692,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "prev_approval_rate",
+    "shap_contribution": 0.0819,
+    "reason": "Low approval rate on previous credit applications"
+   },
+   {
+    "feature": "EXT_SOURCE_3",
+    "shap_contribution": 0.0806,
+    "reason": "External credit reference score 3 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 104881,
+  "calibrated_pd": 0.0945,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1588,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.0522,
+    "reason": "External credit reference score 1 is low"
+   },
+   {
+    "feature": "ext_source_min",
+    "shap_contribution": 0.026,
+    "reason": "At least one external credit reference score is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 133672,
+  "calibrated_pd": 0.0986,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.0829,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_credit_sum_total",
+    "shap_contribution": 0.048,
+    "reason": "High total existing credit exposure"
+   },
+   {
+    "feature": "goods_price_credit_ratio",
+    "shap_contribution": 0.041,
+    "reason": "Loan amount requested exceeds typical goods financing ratio"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 132610,
+  "calibrated_pd": 0.103,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "25-34",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.1454,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.107,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_max_days_overdue",
+    "shap_contribution": 0.0818,
+    "reason": "History of overdue payments on existing credit accounts"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 106321,
+  "calibrated_pd": 0.108,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "65+",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.2265,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "goods_price_credit_ratio",
+    "shap_contribution": 0.0742,
+    "reason": "Loan amount requested exceeds typical goods financing ratio"
+   },
+   {
+    "feature": "EXT_SOURCE_3",
+    "shap_contribution": 0.0611,
+    "reason": "External credit reference score 3 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 127929,
+  "calibrated_pd": 0.1131,
+  "decision": "approve",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.106,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "prev_approval_rate",
+    "shap_contribution": 0.082,
+    "reason": "Low approval rate on previous credit applications"
+   },
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.0709,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 106172,
+  "calibrated_pd": 0.1179,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.109,
+    "reason": "External credit reference score 1 is low"
+   },
+   {
+    "feature": "prev_approval_rate",
+    "shap_contribution": 0.0743,
+    "reason": "Low approval rate on previous credit applications"
+   },
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0562,
+    "reason": "External credit reference scores are consistently low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 104861,
+  "calibrated_pd": 0.1221,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "65+",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.267,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.0752,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "DAYS_EMPLOYED",
+    "shap_contribution": 0.0652,
+    "reason": "Short length of time in current employment"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 117458,
+  "calibrated_pd": 0.1255,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.2507,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0814,
+    "reason": "External credit reference scores are consistently low"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.0694,
+    "reason": "External credit reference score 2 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 115040,
+  "calibrated_pd": 0.132,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.1237,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.107,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "cc_avg_utilization",
+    "shap_contribution": 0.07,
+    "reason": "High average credit card utilisation"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 100070,
+  "calibrated_pd": 0.1393,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.2241,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "prev_approval_rate",
+    "shap_contribution": 0.14,
+    "reason": "Low approval rate on previous credit applications"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.076,
+    "reason": "External credit reference score 2 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 100893,
+  "calibrated_pd": 0.1443,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "18-24",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.3901,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1448,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0665,
+    "reason": "External credit reference scores are consistently low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 134413,
+  "calibrated_pd": 0.1515,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "18-24",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.3759,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.0966,
+    "reason": "External credit reference score 1 is low"
+   },
+   {
+    "feature": "prev_approval_rate",
+    "shap_contribution": 0.0612,
+    "reason": "Low approval rate on previous credit applications"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 125887,
+  "calibrated_pd": 0.1615,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_A"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.303,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "inst_avg_days_late",
+    "shap_contribution": 0.0914,
+    "reason": "History of paying instalments after the due date"
+   },
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.0833,
+    "reason": "External credit reference score 1 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 118783,
+  "calibrated_pd": 0.171,
+  "decision": "reject",
+  "actual_outcome": 1,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.2898,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.1147,
+    "reason": "External credit reference score 1 is low"
+   },
+   {
+    "feature": "bureau_utilization",
+    "shap_contribution": 0.0839,
+    "reason": "High utilisation of existing credit lines"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 110680,
+  "calibrated_pd": 0.1795,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "25-34",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.31,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1912,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.1787,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 124857,
+  "calibrated_pd": 0.1927,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.3801,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1826,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_utilization",
+    "shap_contribution": 0.0957,
+    "reason": "High utilisation of existing credit lines"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 129075,
+  "calibrated_pd": 0.2075,
+  "decision": "reject",
+  "actual_outcome": 1,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.309,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.2545,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.0761,
+    "reason": "External credit reference score 1 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 113386,
+  "calibrated_pd": 0.219,
+  "decision": "reject",
+  "actual_outcome": 1,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.6402,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1513,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "ext_source_max",
+    "shap_contribution": 0.0454,
+    "reason": "External credit reference scores are consistently low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 109126,
+  "calibrated_pd": 0.2321,
+  "decision": "reject",
+  "actual_outcome": 1,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "18-24",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.3301,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "years_employed",
+    "shap_contribution": 0.1886,
+    "reason": "Short length of time in current employment"
+   },
+   {
+    "feature": "prev_approval_rate",
+    "shap_contribution": 0.0899,
+    "reason": "Low approval rate on previous credit applications"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 125488,
+  "calibrated_pd": 0.2496,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "65+",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.6131,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "inst_underpay_rate",
+    "shap_contribution": 0.1564,
+    "reason": "History of paying less than the scheduled instalment amount"
+   },
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.1361,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 114635,
+  "calibrated_pd": 0.2619,
+  "decision": "reject",
+  "actual_outcome": 1,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.8458,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.1376,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1092,
+    "reason": "External credit reference score 2 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 103547,
+  "calibrated_pd": 0.2787,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.7493,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1276,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_utilization",
+    "shap_contribution": 0.0717,
+    "reason": "High utilisation of existing credit lines"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 116469,
+  "calibrated_pd": 0.2928,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.8091,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "inst_underpay_rate",
+    "shap_contribution": 0.1543,
+    "reason": "History of paying less than the scheduled instalment amount"
+   },
+   {
+    "feature": "EXT_SOURCE_1",
+    "shap_contribution": 0.0986,
+    "reason": "External credit reference score 1 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 117328,
+  "calibrated_pd": 0.3089,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "25-34",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.7412,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1393,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_utilization",
+    "shap_contribution": 0.1034,
+    "reason": "High utilisation of existing credit lines"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 101836,
+  "calibrated_pd": 0.3328,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.9851,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.1165,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.085,
+    "reason": "External credit reference score 2 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 112341,
+  "calibrated_pd": 0.3472,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_D"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.8928,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.1529,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.1323,
+    "reason": "External credit reference score 2 is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 136983,
+  "calibrated_pd": 0.3641,
+  "decision": "reject",
+  "actual_outcome": 1,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 0.9167,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.2278,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "ext_source_min",
+    "shap_contribution": 0.1335,
+    "reason": "At least one external credit reference score is low"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 122569,
+  "calibrated_pd": 0.4025,
+  "decision": "reject",
+  "actual_outcome": 1,
+  "protected": {
+   "CODE_GENDER": "M",
+   "AGE_BAND": "45-54",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 1.1453,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.2204,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.1487,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 123369,
+  "calibrated_pd": 0.4282,
+  "decision": "reject",
+  "actual_outcome": 1,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "35-44",
+   "REGION_GROUP": "REGION_C"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 1.0475,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.2425,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "bureau_dpd_rate_12m",
+    "shap_contribution": 0.1683,
+    "reason": "Delinquency on existing credit accounts in the last 12 months"
+   }
+  ]
+ },
+ {
+  "sk_id_curr": 135515,
+  "calibrated_pd": 0.4652,
+  "decision": "reject",
+  "actual_outcome": 0,
+  "protected": {
+   "CODE_GENDER": "F",
+   "AGE_BAND": "55-64",
+   "REGION_GROUP": "REGION_B"
+  },
+  "reason_codes": [
+   {
+    "feature": "ext_source_mean",
+    "shap_contribution": 1.1154,
+    "reason": "Weak overall external credit reference score"
+   },
+   {
+    "feature": "EXT_SOURCE_2",
+    "shap_contribution": 0.3232,
+    "reason": "External credit reference score 2 is low"
+   },
+   {
+    "feature": "ext_source_min",
+    "shap_contribution": 0.1503,
+    "reason": "At least one external credit reference score is low"
+   }
+  ]
+ }
+]

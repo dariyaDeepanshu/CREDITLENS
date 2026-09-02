@@ -1,0 +1,215 @@
+{
+  "threshold": 0.115,
+  "baseline": {
+    "REGION_GROUP": [
+      {
+        "REGION_GROUP": "REGION_A",
+        "selection_rate_approve": 0.6246985045827304,
+        "tpr_reject_given_default": 0.7330508474576272,
+        "fpr_reject_given_good": 0.32934131736526945,
+        "accuracy": 0.6777616980221901,
+        "n": 2073,
+        "mean_predicted": 0.12106524227946355,
+        "observed_rate": 0.11384466956102267,
+        "calibration_gap": 0.007220572718440885
+      },
+      {
+        "REGION_GROUP": "REGION_B",
+        "selection_rate_approve": 0.5833333333333333,
+        "tpr_reject_given_default": 0.7350427350427351,
+        "fpr_reject_given_good": 0.37595628415300547,
+        "accuracy": 0.6366279069767442,
+        "n": 2064,
+        "mean_predicted": 0.1307682971595212,
+        "observed_rate": 0.11337209302325581,
+        "calibration_gap": 0.0173962041362654
+      },
+      {
+        "REGION_GROUP": "REGION_C",
+        "selection_rate_approve": 0.5138148327678138,
+        "tpr_reject_given_default": 0.7475490196078431,
+        "fpr_reject_given_good": 0.4217522658610272,
+        "accuracy": 0.611730489578284,
+        "n": 2063,
+        "mean_predicted": 0.15261276760478465,
+        "observed_rate": 0.1977702375181774,
+        "calibration_gap": -0.045157469913392756
+      },
+      {
+        "REGION_GROUP": "REGION_D",
+        "selection_rate_approve": 0.6131805157593123,
+        "tpr_reject_given_default": 0.6812749003984063,
+        "fpr_reject_given_good": 0.3467173087357569,
+        "accuracy": 0.6566380133715377,
+        "n": 2094,
+        "mean_predicted": 0.1253771324586123,
+        "observed_rate": 0.11986628462273162,
+        "calibration_gap": 0.0055108478358806695
+      }
+    ],
+    "CODE_GENDER": [
+      {
+        "CODE_GENDER": "F",
+        "selection_rate_approve": 0.5826336268687282,
+        "tpr_reject_given_default": 0.7542503863987635,
+        "fpr_reject_given_good": 0.3659112370160529,
+        "accuracy": 0.650010239606799,
+        "n": 4883,
+        "mean_predicted": 0.13255751706159802,
+        "observed_rate": 0.13250051198033996,
+        "calibration_gap": 5.70050812580547e-05
+      },
+      {
+        "CODE_GENDER": "M",
+        "selection_rate_approve": 0.5857519788918206,
+        "tpr_reject_given_default": 0.6908713692946058,
+        "fpr_reject_given_good": 0.3687265278251963,
+        "accuracy": 0.6396951040750513,
+        "n": 3411,
+        "mean_predicted": 0.13221211131861663,
+        "observed_rate": 0.14130753444737615,
+        "calibration_gap": -0.009095423128759522
+      }
+    ],
+    "AGE_BAND": [
+      {
+        "AGE_BAND": "18-24",
+        "selection_rate_approve": 0.5718562874251497,
+        "tpr_reject_given_default": 0.7578947368421053,
+        "fpr_reject_given_good": 0.37347294938917974,
+        "accuracy": 0.6452095808383234,
+        "n": 668,
+        "mean_predicted": 0.13738749008075887,
+        "observed_rate": 0.14221556886227546,
+        "calibration_gap": -0.004828078781516587
+      },
+      {
+        "AGE_BAND": "25-34",
+        "selection_rate_approve": 0.5846063454759107,
+        "tpr_reject_given_default": 0.7261410788381742,
+        "fpr_reject_given_good": 0.36413415468856947,
+        "accuracy": 0.6486486486486487,
+        "n": 1702,
+        "mean_predicted": 0.13129047305378982,
+        "observed_rate": 0.14159811985898943,
+        "calibration_gap": -0.010307646805199605
+      },
+      {
+        "AGE_BAND": "35-44",
+        "selection_rate_approve": 0.5866510538641686,
+        "tpr_reject_given_default": 0.7555555555555555,
+        "fpr_reject_given_good": 0.3614295347269049,
+        "accuracy": 0.6539812646370023,
+        "n": 1708,
+        "mean_predicted": 0.1322884939765931,
+        "observed_rate": 0.13173302107728338,
+        "calibration_gap": 0.0005554728993097113
+      },
+      {
+        "AGE_BAND": "45-54",
+        "selection_rate_approve": 0.5730075625363584,
+        "tpr_reject_given_default": 0.7264150943396226,
+        "fpr_reject_given_good": 0.384870603848706,
+        "accuracy": 0.6288539848749273,
+        "n": 1719,
+        "mean_predicted": 0.13237467169061995,
+        "observed_rate": 0.12332751599767307,
+        "calibration_gap": 0.009047155692946882
+      },
+      {
+        "AGE_BAND": "55-64",
+        "selection_rate_approve": 0.5885542168674699,
+        "tpr_reject_given_default": 0.6929133858267716,
+        "fpr_reject_given_good": 0.36059743954480794,
+        "accuracy": 0.6475903614457831,
+        "n": 1660,
+        "mean_predicted": 0.1336000036726125,
+        "observed_rate": 0.1530120481927711,
+        "calibration_gap": -0.0194120445201586
+      },
+      {
+        "AGE_BAND": "65+",
+        "selection_rate_approve": 0.5997610513739546,
+        "tpr_reject_given_default": 0.7254901960784313,
+        "fpr_reject_given_good": 0.3551020408163265,
+        "accuracy": 0.6547192353643967,
+        "n": 837,
+        "mean_predicted": 0.1287285837077108,
+        "observed_rate": 0.12186379928315412,
+        "calibration_gap": 0.006864784424556666
+      }
+    ],
+    "overall_profit_per_applicant": 10017.51507113576,
+    "overall_accuracy": 0.64576802507837
+  },
+  "mitigated": {
+    "by_region": [
+      {
+        "group": "REGION_A",
+        "selection_rate_approve": 0.7478510028653296,
+        "tpr_reject_given_default": 0.6,
+        "fpr_reject_given_good": 0.20283533260632497,
+        "accuracy": 0.772683858643744
+      },
+      {
+        "group": "REGION_B",
+        "selection_rate_approve": 0.7066929133858268,
+        "tpr_reject_given_default": 0.5526315789473685,
+        "fpr_reject_given_good": 0.26053215077605324,
+        "accuracy": 0.718503937007874
+      },
+      {
+        "group": "REGION_C",
+        "selection_rate_approve": 0.6803921568627451,
+        "tpr_reject_given_default": 0.6,
+        "fpr_reject_given_good": 0.25121951219512195,
+        "accuracy": 0.7196078431372549
+      },
+      {
+        "group": "REGION_D",
+        "selection_rate_approve": 0.7556390977443609,
+        "tpr_reject_given_default": 0.5555555555555556,
+        "fpr_reject_given_good": 0.20591341077085534,
+        "accuracy": 0.7678571428571429
+      }
+    ],
+    "profit_per_applicant": 8808.795755968169,
+    "accuracy": 0.7451169520135037,
+    "fpr_gap": 0.05769681816972827
+  },
+  "baseline_same_eval_split": {
+    "by_region": [
+      {
+        "group": "REGION_A",
+        "selection_rate_approve": 0.6131805157593123,
+        "tpr_reject_given_default": 0.7615384615384615,
+        "fpr_reject_given_good": 0.3336968375136314,
+        "accuracy": 0.6781279847182426
+      },
+      {
+        "group": "REGION_B",
+        "selection_rate_approve": 0.5679133858267716,
+        "tpr_reject_given_default": 0.7456140350877193,
+        "fpr_reject_given_good": 0.3924611973392461,
+        "accuracy": 0.6230314960629921
+      },
+      {
+        "group": "REGION_C",
+        "selection_rate_approve": 0.5019607843137255,
+        "tpr_reject_given_default": 0.765,
+        "fpr_reject_given_good": 0.4329268292682927,
+        "accuracy": 0.6058823529411764
+      },
+      {
+        "group": "REGION_D",
+        "selection_rate_approve": 0.6259398496240601,
+        "tpr_reject_given_default": 0.7008547008547008,
+        "fpr_reject_given_good": 0.33368532206969376,
+        "accuracy": 0.6701127819548872
+      }
+    ],
+    "profit_per_applicant": 10661.374246443213,
+    "accuracy": 0.6448034723896793,
+    "fpr_gap": 0.09924150719859892
+  }
+}

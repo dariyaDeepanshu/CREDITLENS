@@ -1,0 +1,28 @@
+{
+  "ate_holdout": 1.7483308568133396,
+  "n_test": 9000,
+  "qini": {
+    "s_learner": 0.47790558183256987,
+    "t_learner": 0.4280199251742447,
+    "x_learner": 0.46597862254595074,
+    "response_model": 0.2518766831164789
+  },
+  "cate_recovery": {
+    "s_learner": {
+      "spearman_vs_true_cate": 0.47078618799423305
+    },
+    "t_learner": {
+      "spearman_vs_true_cate": 0.3936941149120802
+    },
+    "x_learner": {
+      "spearman_vs_true_cate": 0.4372804761175916
+    }
+  },
+  "policy_incremental_per_1000": {
+    "treat_all": 1748.3308568133396,
+    "treat_none": 0.0,
+    "response_model_top50pct": 8234.520271403624,
+    "uplift_s_learner_positive": 16303.557485616417,
+    "oracle_positive_true_cate": 31054.81869847879
+  }
+}

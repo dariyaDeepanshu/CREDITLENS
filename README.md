@@ -170,6 +170,4 @@ and doesn't buy you, not the absolute numbers.
   vs +1,750 for treat-all and +8,200 for a response model** — the response model
   keeps promoting customers who'd have been fine anyway.
 
-## License
 
-No license file included; treat as a portfolio/demonstration project.
